@@ -1,0 +1,35 @@
+name: Update Taiwan Speed Camera DB
+
+on:
+  schedule:
+    # Every Monday at 03:00 UTC+8 (Sunday 19:00 UTC)
+    - cron: '0 19 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-speedcam-db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pyosmium
+        run: pip install --no-cache-dir osmium
+      - name: Build merged Taiwan speed camera database (NPA 7320 + OSM)
+        run: python3 scripts/build_speedcam_db.py --out-dir data
+      - name: Commit and push updated JSON files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/speedcam_*.json
+          if git diff --staged --quiet; then
+            echo "No speed camera database changes."
+          else
+            DATE=$(date -u -d "+8 hours" +%Y-%m-%d)
+            git commit -m "chore(speedcam): auto-update Taiwan speedcam DB ($DATE)"
+            git push
+          fi
