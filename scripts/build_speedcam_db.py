@@ -2,11 +2,11 @@
 """
 CXR Rider Hub — Automated Taiwan Speed Camera Database Builder
 Merges:
-1. Taiwan NPA (內政部警政署) data.gov.tw Dataset 7320 (official fixed speed cameras)
-2. OpenStreetMap Taiwan (Geofabrik taiwan-latest.osm.pbf, highway=speed_camera)
+  1. Taiwan NPA (內政部警政署) data.gov.tw Dataset 7320 (official fixed speed cameras)
+  2. OpenStreetMap Taiwan (Geofabrik taiwan-latest.osm.pbf, highway=speed_camera)
 Outputs:
-- data/speedcam_tw.json (full Taiwan merged DB)
-- data/speedcam_{north,central,south,east,islands}.json (regional splits)
+  - data/speedcam_tw.json (full Taiwan merged DB)
+  - data/speedcam_{north,central,south,east,islands}.json (regional splits)
 """
 
 import argparse
@@ -131,15 +131,18 @@ def fetch_npa_cameras() -> list[dict]:
             continue
         if not (21.5 <= lat <= 26.5 and 118.0 <= lng <= 122.5):
             continue
+
         cid = f"{lat:.5f}_{lng:.5f}"
         if cid in seen:
             continue
         seen.add(cid)
+
         city = norm.get("cityname") or norm.get("縣市") or ""
         region = norm.get("regionname") or norm.get("鄉鎮") or ""
         addr = norm.get("address") or norm.get("地址") or f"{city}{region}"
         direction = norm.get("direct") or norm.get("方向") or "雙向"
         limit = parse_limit(norm.get("limit") or norm.get("速限") or "", default=50)
+
         cameras.append({
             "id": cid,
             "lat": round(lat, 5),
@@ -156,15 +159,18 @@ def fetch_npa_cameras() -> list[dict]:
 
 def fetch_osm_cameras(pbf_path: Path, keep_pbf: bool = False) -> list[dict]:
     import osmium  # type: ignore
+
     if not pbf_path.exists():
         print(f"[OSM] Downloading {GEOFABRIK_TW_PBF_URL} -> {pbf_path}")
         download_file(GEOFABRIK_TW_PBF_URL, pbf_path, timeout=180)
     else:
         print(f"[OSM] Using cached PBF: {pbf_path}")
+
     class SpeedCamHandler(osmium.SimpleHandler):
         def __init__(self):
             super().__init__()
             self.items = []
+
         def node(self, n):
             if not n.location.valid():
                 return
@@ -197,6 +203,7 @@ def fetch_osm_cameras(pbf_path: Path, keep_pbf: bool = False) -> list[dict]:
                 "city": "",
                 "src": "osm",
             })
+
     handler = SpeedCamHandler()
     handler.apply_file(str(pbf_path))
     print(f"[OSM] Extracted {len(handler.items)} speed_camera nodes from Taiwan PBF")
@@ -212,13 +219,17 @@ def merge_and_dedup(npa_list: list[dict], osm_list: list[dict], radius_m: float 
     merged = list(npa_list)
     # Build simple 0.01-deg spatial grid (~1.1km cells) for O(1) dedup
     grid: dict[tuple[int, int], list[dict]] = {}
+
     def cell_of(lat: float, lng: float) -> tuple[int, int]:
         return (int(lat * 100), int(lng * 100))
+
     def index_point(pt: dict) -> None:
         c = cell_of(pt["lat"], pt["lng"])
         grid.setdefault(c, []).append(pt)
+
     for pt in merged:
         index_point(pt)
+
     osm_added = 0
     for pt in osm_list:
         cx, cy = cell_of(pt["lat"], pt["lng"])
@@ -237,6 +248,7 @@ def merge_and_dedup(npa_list: list[dict], osm_list: list[dict], radius_m: float 
             merged.append(pt)
             index_point(pt)
             osm_added += 1
+
     print(f"[MERGE] NPA={len(npa_list)}, OSM added={osm_added}, Total={len(merged)}")
     return merged, osm_added
 
@@ -274,20 +286,25 @@ def strip_internal(pt: dict) -> dict:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", default="data", help="Output directory for JSON files")
-    parser.add_argument("--pbf-path", default="/tmp/taiwan-latest.osm.pbf", help="Temp path for Geofabrik PBF file")
+    parser.add_argument("--pbf-path", default="/tmp/taiwan-latest.osm.pbf", help="Temp path for Geofabrik PBF")
     parser.add_argument("--keep-pbf", action="store_true", help="Keep downloaded PBF file")
     parser.add_argument("--skip-osm", action="store_true", help="Skip OSM merge (NPA only)")
     args = parser.parse_args()
+
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+
     npa = fetch_npa_cameras()
     osm = []
     if not args.skip_osm:
         osm = fetch_osm_cameras(Path(args.pbf_path), keep_pbf=args.keep_pbf)
+
     merged, osm_added = merge_and_dedup(npa, osm)
+
     tz_tw = timezone(timedelta(hours=8))
     now_tw = datetime.now(tz_tw)
     version_date = now_tw.strftime("%Y-%m-%d")
+
     payload = {
         "version": version_date,
         "updated_at": now_tw.isoformat(timespec="seconds"),
@@ -299,13 +316,16 @@ def main():
         },
         "cameras": [strip_internal(p) for p in merged],
     }
+
     full_path = out_dir / "speedcam_tw.json"
     full_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[OUT] Wrote {full_path} ({full_path.stat().st_size // 1024} KB)")
+
     # Write regional splits
     buckets: dict[str, list[dict]] = {r: [] for r in ("north", "central", "south", "east", "islands")}
     for p in merged:
         buckets[classify_region(p)].append(strip_internal(p))
+
     for region, items in buckets.items():
         r_payload = {
             "version": version_date,
