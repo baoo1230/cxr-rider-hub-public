@@ -50,7 +50,20 @@ def fetch_bytes(url: str, timeout: int = 30) -> bytes:
         return resp.read()
 
 
-def download_file(url: str, dest: Path, timeout: int = 120) -> None:
+def download_file(url: str, dest: Path, timeout: int = 180) -> None:
+    import subprocess
+    # Prefer curl -4 (force IPv4) because GitHub Actions runners lack IPv6 routing and fail on AAAA-first hosts like Geofabrik
+    cmd = [
+        "curl", "-4", "-fSL", "--retry", "3", "--retry-delay", "3",
+        "--max-time", str(timeout),
+        "-A", USER_AGENT,
+        "-o", str(dest),
+        url,
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode == 0 and dest.exists() and dest.stat().st_size > 1024:
+        return
+    print(f"[DL] curl -4 failed ({res.stderr.strip()}), falling back to urllib")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp, open(dest, "wb") as out:
         while True:
