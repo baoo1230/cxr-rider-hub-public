@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隱私權政策 Privacy Policy — CXR 騎乘助手</title>
+  <style>
+    :root {
+      --bg: #0b0f17; --card: #141a26; --border: #263145;
+      --text: #e6edf3; --muted: #9aa7b8; --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+      padding: 20px 16px 48px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 18px;
+    }
+    h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    h2 { font-size: 16px; font-weight: 700; color: var(--blue); margin: 18px 0 8px; }
+    p, li { font-size: 14px; color: #d1dae6; margin-bottom: 6px; }
+    ul { padding-left: 20px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .lang-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="lang-bar">
+      <a href="./index.html">← 返回封測人員指南</a>
+      <a href="#en">English Version ↓</a>
+    </div>
+
+    <!-- Traditional Chinese -->
+    <article class="card">
+      <h1>隱私權政策（CXR 騎乘助手）</h1>
+      <p class="meta">最後更新日期：2026 年 12 月 14 日 · 開發者：PAO HUNG JUNG</p>
+
+      <p>歡迎使用「CXR 騎乘助手」（以下簡稱「本應用程式」）。我們非常重視您的個人隱私，本政策說明本應用程式如何使用權限與處理資料。</p>
+
+      <h2>1. 權限使用說明與資料處理原則</h2>
+      <ul>
+        <li><b>藍牙權限（BLUETOOTH_SCAN / BLUETOOTH_CONNECT）</b>：僅用於搜尋並連線您的機車 CXR 藍牙儀表，以同步車速、轉速、油量、總里程（ODO）、ECU 故障碼，以及將導航與提示推播至儀表。</li>
+        <li><b>位置權限（ACCESS_FINE_LOCATION）</b>：僅於裝置本機即時計算 GPS 車速、航向與前方固定測速照相點之距離。除您於內測版主動開啟診斷回報外，本應用程式不會於背景蒐集或販售您的行蹤紀錄。</li>
+        <li><b>通知存取權限（NotificationListenerService）</b>：僅於本機即時解析 Google Maps 導航通知（轉向、路名、距離、ETA）以及您授權推播至儀表的訊息通知（如 LINE 發訊人提示）。我們不會儲存、備份或上傳您的私人訊息內容。</li>
+        <li><b>無障礙服務權限（AccessibilityService）— 顯著揭露</b>：本應用程式之無障礙服務<b>僅在您主動開啟時運作</b>，且<b>唯一用途</b>為即時讀取螢幕上第三方測速應用程式（如神盾測速照相）所顯示之速限與測速距離提示，以同步顯示於您的機車儀表。本服務<b>絕不</b>讀取密碼、聊天內容、銀行資訊，亦不執行任何自動點擊或更改系統設定之行為。</li>
+      </ul>
+
+      <h2>2. 內測版診斷紀錄與意見回饋（Beta Testing）</h2>
+      <p>於封閉測試期間，若您開啟「自動回報診斷紀錄」或手動點擊「回報意見」，本應用程式會將本次連線封包摘要、測速觸發診斷資訊、手機與儀表型號及您選填之意見傳送至開發者專用之私有儲存庫，僅用於除錯與改善相容性。您可隨時於應用程式「設定」頁面關閉自動回報功能。</p>
+
+      <h2>3. 第三方服務與開放資料來源</h2>
+      <ul>
+        <li>本應用程式內建測速圖資整合自內政部警政署政府資料開放平臺（Dataset 7320）及 OpenStreetMap（© OpenStreetMap contributors, ODbL）。</li>
+        <li>若未來正式版本啟用廣告服務（如 Google AdMob），相關廣告識別碼之使用將遵循 Google 隱私權與條款並另行更新本政策。</li>
+      </ul>
+
+      <h2>4. 資料刪除與聯絡我們</h2>
+      <p>本應用程式之騎乘設定、保養里程與圖資均儲存於您的手機本機，您可隨時透過清除應用程式資料或解除安裝完全移除。若您於內測期間曾提交診斷紀錄並希望刪除，或對本政策有任何疑問，請聯繫：<a href="mailto:baoo1230@gmail.com">baoo1230@gmail.com</a>。</p>
+    </article>
+
+    <!-- English Version -->
+    <article class="card" id="en">
+      <h1>Privacy Policy (CXR Rider Hub)</h1>
+      <p class="meta">Last Updated: December 14, 2026 · Developer: PAO HUNG JUNG</p>
+
+      <p>Thank you for using <b>CXR Rider Hub</b> ("the App"). We respect your privacy and explain below how permissions and data are handled.</p>
+
+      <h2>1. Permissions &amp; On-Device Processing</h2>
+      <ul>
+        <li><b>Bluetooth (BLUETOOTH_SCAN / BLUETOOTH_CONNECT)</b>: Used solely to connect to your motorcycle's CXR Bluetooth dashboard to receive vehicle telemetry (speed, RPM, fuel level, odometer, ECU fault codes) and send navigation/alert data.</li>
+        <li><b>Location (ACCESS_FINE_LOCATION)</b>: Used locally on your device to compute GPS speed, heading, and proximity to fixed speed cameras. We do not track or sell your location history.</li>
+        <li><b>Notification Access (NotificationListenerService)</b>: Used locally to parse active Google Maps turn-by-turn navigation notifications and optionally forward incoming message alerts (e.g., LINE sender indicator) to your dashboard. Private message contents are never stored or uploaded.</li>
+        <li><b>Accessibility Service (AccessibilityService) — Prominent Disclosure</b>: This optional service operates <b>only when explicitly enabled by the user</b> and is used <b>solely</b> to read on-screen speed-limit and distance overlays from third-party speed-camera apps (such as Omnieye) so they can be mirrored onto the motorcycle dashboard. It does <b>not</b> collect passwords, personal messages, or perform automated clicks.</li>
+      </ul>
+
+      <h2>2. Beta Diagnostic Logs &amp; Optional Feedback</h2>
+      <p>During closed beta testing, if you enable automatic diagnostic upload or submit manual feedback, the App transmits BLE/speed-camera diagnostic logs, device/dashboard model info, and your optional comments to the developer's private repository strictly for debugging and compatibility improvements. You may disable automatic upload at any time in Settings.</p>
+
+      <h2>3. Open Data Attribution &amp; Third-Party Services</h2>
+      <ul>
+        <li>Speed camera database merges Taiwan NPA Open Data (Dataset 7320) and OpenStreetMap (© OpenStreetMap contributors, ODbL).</li>
+        <li>If advertising (e.g., Google AdMob) is enabled in future production releases, this policy will be updated accordingly.</li>
+      </ul>
+
+      <h2>4. Data Deletion &amp; Contact</h2>
+      <p>All preferences and maintenance records are stored locally on your device and removed upon uninstalling the App. To request deletion of any submitted beta logs or for privacy inquiries, contact: <a href="mailto:baoo1230@gmail.com">baoo1230@gmail.com</a>.</p>
+    </article>
+  </div>
+</body>
+</html>

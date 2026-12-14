@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CXR 騎乘助手 — 封閉測試指南</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #141a26;
+      --border: #263145;
+      --text: #e6edf3;
+      --muted: #9aa7b8;
+      --blue: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+      padding: 20px 16px 48px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    header {
+      text-align: center; padding: 28px 20px; border-radius: 18px;
+      background: linear-gradient(135deg, #132238 0%, #141a26 100%);
+      border: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(56,189,248,0.15); color: var(--blue);
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 17px; font-weight: 700; color: var(--blue);
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+    h3 { font-size: 15px; font-weight: 700; margin: 12px 0 6px; color: var(--text); }
+    p, li { font-size: 14px; color: #d1dae6; }
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 8px; }
+    .pill {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+    }
+    .pill b { color: var(--green); display: block; margin-bottom: 4px; font-size: 14px; }
+    .pill span { font-size: 13px; color: var(--muted); }
+    .tip {
+      background: rgba(251,191,36,0.1); border-left: 3px solid var(--amber);
+      padding: 10px 14px; border-radius: 8px; margin-top: 10px; font-size: 13px;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--blue); color: #0b0f17; font-weight: 800; font-size: 12px; margin-right: 6px;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px;
+      padding-top: 16px; border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">CLOSED BETA · 封閉測試人員指南</div>
+      <h1>CXR 騎乘助手</h1>
+      <p class="sub">專為支援 CXR 藍牙儀表（CXR-2 / CXR-5 / CXR-6）機車車主打造的輕量駕駛艙與測速同步助手</p>
+    </header>
+
+    <section class="card">
+      <h2>🏍 核心功能一覽</h2>
+      <div class="grid">
+        <div class="pill"><b>Google Maps 導航投射</b><span>直接同步轉彎箭頭、路名、下個路口距離與 ETA 至儀表板，免另外買導航圖資。</span></div>
+        <div class="pill"><b>雙軌測速照相提醒</b><span>整合神盾測速（優先）與內建全台 2,400+ 警政署＋OSM 測速圖資，未開導航也能獨立提醒。</span></div>
+        <div class="pill"><b>即時車況與保養連動</b><span>顯示輪速、轉速、油量、實車 ODO 總里程同步、機油與油耗估算、ECU 故障碼中文診斷。</span></div>
+        <div class="pill"><b>安全視覺與訊息提醒</b><span>測速逼近時儀表氣氛燈閃賽道紅、LINE 來訊閃翡翠綠，支援螢幕長亮與直／橫向自動切換。</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚙ 首次安裝 3 分鐘設定步驟</h2>
+      <ol>
+        <li>
+          <span class="step-num">1</span><b>先與儀表完成藍牙配對</b><br/>
+          開啟電門後，建議先在手機「系統藍牙設定」與儀表（例如 <code>AEON-CXR-2-XXXX</code>）完成配對，再開啟 <b>CXR 騎乘助手</b> →「設定」→ 掃描並點擊連線。
+        </li>
+        <li>
+          <span class="step-num">2</span><b>開啟必要權限</b><br/>
+          <ul>
+            <li><b>附近裝置（藍牙）與位置（定位）</b>：連線儀表與 GPS 測速比對必須開啟。</li>
+            <li><b>通知存取權</b>：用於讀取 Google Maps 導航資訊與 LINE 來訊提醒。</li>
+            <li><b>無障礙服務（選用）</b>：僅在您有搭配「神盾測速照相」並想把神盾速限同步到儀表時才需要開啟。</li>
+          </ul>
+        </li>
+        <li>
+          <span class="step-num">3</span><b>更新最新測速圖資 & 關閉省電限制</b><br/>
+          到 App「導航／測速」頁點一次 <b>「檢查圖資更新」</b> 載入最新全台測速點；並到手機「應用程式資訊 → 電池」設為 <b>無限制</b>，避免背景騎乘時被系統清理。
+        </li>
+      </ol>
+      <div class="tip">
+        💡 <b>Google Play 封測小提醒：</b>請於封閉測試期間保持安裝至少 14 天，並可隨時更新至最新測試版，幫助我們順利完成上架審核！
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🧪 封測期間請幫我們測試這些項目</h2>
+      <ul>
+        <li><b>連線穩定度</b>：發車自動連線、騎乘過程輪速／轉速／油量／ODO 里程是否持續正常更新。</li>
+        <li><b>Google Maps 導航投射</b>：轉彎箭頭、路名與距離是否與手機同步，結束導航後儀表是否乾淨退出。</li>
+        <li><b>測速照相提醒</b>：經過固定測速時，語音、App 紅閃、儀表文字卡與氣氛燈閃紅是否正常觸發，以及通過後是否立刻消除。</li>
+        <li><b>ECU 診斷</b>：設定頁點擊「全掃」是否正確顯示系統正常或對應故障碼。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>📤 內測 Log 回報與意見回饋</h2>
+      <p>為了快速修正不同手機與儀表型號（CXR-2 / CXR-5 / CXR-6）的相容性問題，內測版內建了回報機制：</p>
+      <ul>
+        <li><b>騎乘結束自動回報（可隨時於設定關閉）</b>：斷開儀表後自動於背景上傳該趟連線與測速診斷紀錄，無須手動操作。</li>
+        <li><b>主動回報意見</b>：若途中遇到漏報測速、連線異常或任何建議，可點擊 App 內 <b>「💬 回報意見」</b>，填寫簡短說明並一鍵送出。</li>
+      </ul>
+      <p style="margin-top:8px; color:var(--muted); font-size:13px;">
+        ※ 所有診斷紀錄僅供開發團隊除錯與改善準確度使用，絕不對外公開或作為商業行銷用途。
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        開發者：<b>PAO HUNG JUNG</b> · 聯絡信箱：<a href="mailto:baoo1230@gmail.com">baoo1230@gmail.com</a>
+      </p>
+      <p style="margin-top:6px;">
+        <a href="./privacy-policy.html">隱私權政策 (Privacy Policy)</a> ·
+        測速圖資來源：內政部警政署公開資料 &amp; © OpenStreetMap contributors (ODbL)
+      </p>
+      <p style="margin-top:6px; font-size:11px;">
+        免責聲明：本應用程式為獨立第三方開發工具，與宏佳騰動力科技（Aeonmotor）或 Croxera 官方無隸屬關係。行車請務必遵守交通法規並以現場標誌為準。
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
